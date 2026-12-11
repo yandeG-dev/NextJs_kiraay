@@ -1,3 +1,5 @@
+import ArticleSection from "./articleSection";
+import TempsForts from "./tempsForts";
 export default async function Accueil() {
   const response = await fetch("https://api.sunukiiraay.sn/api/v1/accueil");
 
@@ -9,8 +11,9 @@ export default async function Accueil() {
 
   return (
     <div>
-      <h1>Accueil</h1>
-      <pre>{JSON.stringify(data, null,2)}</pre>
+      
+       <TempsForts tempsForts={data.data.les_temps_forts} />
+<ArticleSection hero={data.data.hero} />
     </div>
   );
 }
