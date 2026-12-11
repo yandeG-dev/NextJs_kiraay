@@ -1,3 +1,6 @@
+import Link from "next/link";
+import SectionTitle from "../components/SectionTitle";
+
 type AgendaItem = {
   id: number;
   slug: string;
@@ -7,28 +10,44 @@ type AgendaItem = {
   image: string | null;
 };
 
+const MOIS = [
+  "janv.", "févr.", "mars", "avr.", "mai", "juin",
+  "juil.", "août", "sept.", "oct.", "nov.", "déc.",
+];
+
 export default function Agenda({ agenda }: { agenda: AgendaItem[] }) {
   return (
-    <section id="agenda" className="agenda scroll-mt-20">
-      <h1 className="mb-6 text-3xl font-bold">Agenda</h1>
+    <section id="agenda" className="scroll-mt-20">
+      <SectionTitle>Agenda</SectionTitle>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {agenda.map((item) => (
-          <article key={item.id} className="rounded-lg border p-4">
-            {item.image && (
-              <img
-                src={item.image}
-                alt={item.titre}
-                className="h-48 w-full object-cover"
-              />
-            )}
-            <span className="text-sm text-gray-500">
-              {item.nom_categorie} · {item.date}
-            </span>
-            <h2 className="text-lg font-semibold">{item.titre}</h2>
-          </article>
-        ))}
-      </div>
+      <ul className="divide-y divide-gray-200 border border-gray-200">
+        {agenda.map((item) => {
+          const [, mois, jour] = item.date.split("-");
+          return (
+            <li key={item.id}>
+              <Link
+                href={`/presidence/${item.slug}`}
+                className="group flex items-center gap-4 p-4 hover:bg-gray-50"
+              >
+                <span className="flex h-16 w-16 shrink-0 flex-col items-center justify-center bg-green-700 text-white">
+                  <span className="text-2xl font-bold leading-none">{jour}</span>
+                  <span className="text-xs uppercase">
+                    {MOIS[Number(mois) - 1]}
+                  </span>
+                </span>
+                <span>
+                  <span className="block text-xs font-bold uppercase text-green-700">
+                    {item.nom_categorie}
+                  </span>
+                  <span className="block font-semibold group-hover:underline">
+                    {item.titre}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

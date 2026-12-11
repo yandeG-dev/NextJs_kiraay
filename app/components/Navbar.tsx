@@ -4,14 +4,16 @@ const liens = [
   { href: "#temps-forts", label: "Temps forts" },
   { href: "#articles", label: "Articles" },
   { href: "#videos", label: "Vidéos" },
+  { href: "#shorts", label: "Shorts" },
   { href: "#agenda", label: "Agenda" },
   { href: "#categories", label: "Catégories" },
+  { href: "#gouvernement", label: "Gouvernement" },
 ];
 
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b bg-white">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between p-4">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between p-4">
         <a href="/">
           <Image
             src="/sunu-kiiraay-logo.png"
