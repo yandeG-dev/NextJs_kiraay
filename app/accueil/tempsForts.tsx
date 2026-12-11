@@ -11,7 +11,7 @@ type TempsFort = {
 
 export default function TempsForts({ tempsForts }: { tempsForts: TempsFort[] }) {
   return (
-    <section className="temps-forts">
+    <section id="temps-forts" className="temps-forts scroll-mt-20">
       <h1>Temps Forts</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tempsForts.map((item) => (

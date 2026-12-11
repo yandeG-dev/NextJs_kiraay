@@ -8,7 +8,7 @@ type Article = {
 
 export default function ArticleSection({ hero }: { hero: Article[] }) {
   return (
-    <section className="hero">
+    <section id="articles" className="hero scroll-mt-20">
       <h1>Decouvrez les articles de Kiiraay</h1>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
