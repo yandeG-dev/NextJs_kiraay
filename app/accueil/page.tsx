@@ -3,9 +3,11 @@ import Agenda from "./agenda";
 import ArticleSection from "./articleSection";
 import DernieresVideos from "./dernieresVideos";
 import Gouvernement from "./gouvernement";
+import PresidenceParCategorie from "./presidenceParCategorie";
 import PostsParCategorie from "./postsParCategorie";
 import Shorts from "./shorts";
 import TempsForts from "./tempsForts";
+import Podcast from "./podcast";
 
 async function getAccueil() {
   "use cache";
@@ -32,7 +34,9 @@ export default async function Accueil() {
       <Shorts shorts={data.data.shorts} />
       <Agenda agenda={data.data.agenda} />
       <PostsParCategorie groupes={data.data.posts_par_categorie} />
+      <PresidenceParCategorie groupes={data.data.presidence_par_categorie} />
       <Gouvernement gouvernement={data.data.le_gouvernement} />
+      <Podcast podcasts={data.data.podcasts}/>
     </div>
   );
 }
