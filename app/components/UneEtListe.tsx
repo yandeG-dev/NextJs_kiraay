@@ -7,9 +7,7 @@ export type UneItem = {
   image?: string | null;
   category?: string;
   date?: string;
-  /** Lien externe (ouvre dans un nouvel onglet), ex. YouTube */
   external?: boolean;
-  /** Affiche une icône lecture sur l'image */
   play?: boolean;
 };
 
